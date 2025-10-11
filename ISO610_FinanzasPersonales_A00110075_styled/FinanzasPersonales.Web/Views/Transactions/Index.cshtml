@@ -1,0 +1,54 @@
+@inherits System.Web.Mvc.WebViewPage<IEnumerable<FinanzasPersonales.Web.Models.Transaction>>
+@{ Layout="~/Views/Shared/_Layout.cshtml"; ViewBag.Title = "Transacciones"; }
+<div class="page-header"><h2>Transacciones</h2></div>
+
+@using (Html.BeginForm("Index","Transactions", FormMethod.Get, new { @class="form-inline" })) {
+  <div class="well well-sm">
+    <label>Desde</label>
+    <input class="form-control" type="date" name="desde" value="@Request["desde"]" />
+    <label>Hasta</label>
+    <input class="form-control" type="date" name="hasta" value="@Request["hasta"]" />
+    @Html.DropDownList("categoriaId", (SelectList)ViewBag.CategoriaId, "Todas", new { @class="form-control" })
+    <select name="tipo" class="form-control">
+      <option value="todos" @(Request["tipo"]=="todos"?"selected":"")>Todos</option>
+      <option value="ingresos" @(Request["tipo"]=="ingresos"?"selected":"")>Ingresos</option>
+      <option value="egresos" @(Request["tipo"]=="egresos"?"selected":"")>Egresos</option>
+    </select>
+    <button class="btn btn-default" type="submit">Filtrar</button>
+    @Html.ActionLink("Agregar", "Create", null, new { @class="btn btn-primary" })
+  </div>
+}
+
+<p>
+  <strong>Ingresos:</strong> @String.Format("{0:C}", ViewBag.Ingresos)
+  &nbsp; | &nbsp;
+  <strong>Egresos:</strong> @String.Format("{0:C}", ViewBag.Egresos)
+  &nbsp; | &nbsp;
+  <strong>Balance:</strong> @String.Format("{0:C}", ViewBag.Balance)
+</p>
+
+<table class="table table-striped table-hover">
+  <thead>
+    <tr><th>Fecha</th><th>Categoría</th><th>Monto</th><th>Notas</th><th style="width:160px"></th></tr>
+  </thead>
+  <tbody>
+  @foreach (var t in Model) {
+    <tr>
+      <td>@t.Date.ToString("yyyy-MM-dd")</td>
+      <td>
+        @t.Category.Name
+        <span class="label @(t.Category.IsIncome ? "label-success" : "label-danger")">
+          @(t.Category.IsIncome ? "Ingreso" : "Egreso")
+        </span>
+      </td>
+      <td>@t.Amount.ToString("C")</td>
+      <td>@t.Notes</td>
+      <td class="text-right">
+        @Html.ActionLink("Editar", "Edit", new { id = t.Id }, new { @class="btn btn-xs btn-default"}) 
+        @Html.ActionLink("Detalles", "Details", new { id = t.Id }, new { @class="btn btn-xs btn-info"}) 
+        @Html.ActionLink("Eliminar", "Delete", new { id = t.Id }, new { @class="btn btn-xs btn-danger"})
+      </td>
+    </tr>
+  }
+  </tbody>
+</table>

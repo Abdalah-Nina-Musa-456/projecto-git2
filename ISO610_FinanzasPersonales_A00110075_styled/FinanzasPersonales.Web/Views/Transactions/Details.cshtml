@@ -1,0 +1,15 @@
+@inherits System.Web.Mvc.WebViewPage<FinanzasPersonales.Web.Models.Transaction>
+@{ Layout="~/Views/Shared/_Layout.cshtml"; ViewBag.Title = "Detalles"; }
+<h2>Detalles</h2>
+<div class="panel panel-default">
+  <table class="table">
+    <tr><th>Fecha</th><td>@Model.Date.ToString("yyyy-MM-dd")</td></tr>
+    <tr><th>Categoría</th><td>@Model.Category.Name (@(Model.Category.IsIncome?"Ingreso":"Egreso"))</td></tr>
+    <tr><th>Monto</th><td>@Model.Amount.ToString("C")</td></tr>
+    <tr><th>Notas</th><td>@Model.Notes</td></tr>
+  </table>
+  <div class="panel-footer">
+    @Html.ActionLink("Editar", "Edit", new { id=Model.Id }, new { @class="btn btn-primary" })
+    @Html.ActionLink("Volver", "Index", null, new { @class="btn btn-default" })
+  </div>
+</div>

@@ -1,0 +1,10 @@
+
+body { padding-top: 70px; }
+.hero { background:#f5f7fb; border:1px solid #e6e9f2; border-radius:12px; padding:28px; margin-bottom:24px; }
+.hero h1 { font-weight:700; margin-top:0; }
+.panel { border-radius:8px; }
+.label { display:inline-block; padding:4px 10px; border-radius:12px; }
+.badge-income { background:#27ae60; }
+.badge-expense { background:#c0392b; }
+.table > tbody > tr > td, .table > thead > tr > th { vertical-align: middle; }
+.toast-bottom-right { position:fixed; right:16px; bottom:16px; z-index:9999; }
